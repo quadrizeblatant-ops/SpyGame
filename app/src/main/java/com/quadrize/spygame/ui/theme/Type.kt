@@ -8,32 +8,6 @@ import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.sp
 import com.quadrize.spygame.R
 
-// Set of Material typography styles to start with
-val Typography = Typography(
-    bodyLarge = TextStyle(
-        fontFamily = FontFamily.Default,
-        fontWeight = FontWeight.Normal,
-        fontSize = 16.sp,
-        lineHeight = 24.sp,
-        letterSpacing = 0.5.sp
-    )
-    /* Other default text styles to override
-    titleLarge = TextStyle(
-        fontFamily = FontFamily.Default,
-        fontWeight = FontWeight.Normal,
-        fontSize = 22.sp,
-        lineHeight = 28.sp,
-        letterSpacing = 0.sp
-    ),
-    labelSmall = TextStyle(
-        fontFamily = FontFamily.Default,
-        fontWeight = FontWeight.Medium,
-        fontSize = 11.sp,
-        lineHeight = 16.sp,
-        letterSpacing = 0.5.sp
-    )
-    */
-)
 val CinzelFontFamily = FontFamily(
     Font(R.font.cinzel_regular, FontWeight.Normal),
     Font(R.font.cinzel_medium, FontWeight.Medium),
@@ -48,4 +22,28 @@ val InterFontFamily = FontFamily(
     Font(R.font.inter_medium, FontWeight.Medium),
     Font(R.font.inter_semibold, FontWeight.SemiBold),
     Font(R.font.inter_bold, FontWeight.Bold),
+)
+
+private val TitleStyle = TextStyle(
+    fontFamily = CinzelFontFamily,
+    fontWeight = FontWeight.Bold
+)
+
+private val BodyStyle = TextStyle(
+    fontFamily = InterFontFamily,
+    fontWeight = FontWeight.Normal
+)
+
+private val ButtonLabelStyle = BodyStyle.copy(fontWeight = FontWeight.Bold)
+
+val Typography = Typography(
+    titleLarge = TitleStyle.copy(fontSize = 36.sp, lineHeight = 44.sp),
+    titleMedium = TitleStyle.copy(fontSize = 24.sp, lineHeight = 32.sp),
+    titleSmall = TitleStyle.copy(fontSize = 18.sp, lineHeight = 24.sp),
+    bodyLarge = BodyStyle.copy(fontSize = 18.sp, lineHeight = 26.sp),
+    bodyMedium = BodyStyle.copy(fontSize = 16.sp, lineHeight = 24.sp),
+    bodySmall = BodyStyle.copy(fontSize = 12.sp, lineHeight = 16.sp),
+    labelLarge = ButtonLabelStyle.copy(fontSize = 16.sp, lineHeight = 24.sp),
+    labelMedium = ButtonLabelStyle.copy(fontSize = 14.sp, lineHeight = 20.sp),
+    labelSmall = ButtonLabelStyle.copy(fontSize = 12.sp, lineHeight = 16.sp)
 )
