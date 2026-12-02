@@ -2,6 +2,8 @@ package com.quadrize.spygame.ui
 
 import androidx.compose.foundation.Image
 import androidx.compose.foundation.layout.Arrangement
+import androidx.compose.runtime.getValue
+import androidx.compose.runtime.setValue
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxSize
@@ -16,6 +18,8 @@ import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.remember
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
@@ -27,6 +31,7 @@ import com.quadrize.spygame.ui.theme.SpyGameTheme
 
 @Composable
 fun HomeScreen() {
+    var spyChosen by remember { mutableStateOf(chooseSpy(names)) }
     Surface(
         modifier = Modifier.fillMaxSize(),
         color = Color.Black,
@@ -34,11 +39,18 @@ fun HomeScreen() {
     ) {
         Column(
             horizontalAlignment = Alignment.CenterHorizontally,
-            modifier = Modifier.fillMaxSize().statusBarsPadding()
+            modifier = Modifier
+                .fillMaxSize()
+                .statusBarsPadding()
         ) {
             HeaderImage()
             AppHeader()
             MainNavButtons()
+            Text("Игроков: $playersCount")
+            Text("Spy:  $spyChosen")
+            SpyButton{
+                spyChosen = chooseSpy(names)
+            }
         }
     }
 }
@@ -83,12 +95,15 @@ fun MainNavButtons() {
             shape = RoundedCornerShape(8.dp),
             modifier = Modifier
                 .width(240.dp),
-            onClick = { },
+            onClick = {
+
+            },
         ) {
             Text(
                 modifier = Modifier.padding(horizontal = 8.dp),
-                text = "New game"
-            )
+                text = "New game",
+
+                )
         }
         Button(
             shape = RoundedCornerShape(8.dp),
@@ -109,3 +124,29 @@ private fun HomeScreenPreview() {
     }
 }
 
+
+val names = listOf(
+    "Аня",
+    "Катя",
+    "Маша"
+)
+
+val playersCount = countPlayers(names)
+
+
+fun countPlayers(players: List<String>): Int {
+    return players.count()
+}
+
+fun chooseSpy(players: List<String>): String {
+    return players.random()
+}
+
+@Composable
+fun SpyButton(onClick: () -> Unit) {
+    Button(
+        onClick = onClick
+    ) {
+        Text("Выбрать шпиона")
+    }
+}
