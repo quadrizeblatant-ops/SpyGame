@@ -37,13 +37,13 @@ private val BodyStyle = TextStyle(
 private val ButtonLabelStyle = BodyStyle.copy(fontWeight = FontWeight.Bold)
 
 val Typography = Typography(
-    titleLarge = TitleStyle.copy(fontSize = 36.sp, lineHeight = 44.sp),
+    titleLarge = TitleStyle.copy(fontSize = 42.sp, lineHeight = 48.sp),
     titleMedium = TitleStyle.copy(fontSize = 24.sp, lineHeight = 32.sp),
     titleSmall = TitleStyle.copy(fontSize = 18.sp, lineHeight = 24.sp),
     bodyLarge = BodyStyle.copy(fontSize = 18.sp, lineHeight = 26.sp),
     bodyMedium = BodyStyle.copy(fontSize = 16.sp, lineHeight = 24.sp),
     bodySmall = BodyStyle.copy(fontSize = 12.sp, lineHeight = 16.sp),
-    labelLarge = ButtonLabelStyle.copy(fontSize = 16.sp, lineHeight = 24.sp),
+    labelLarge = ButtonLabelStyle.copy(fontSize = 20.sp, lineHeight = 28.sp),
     labelMedium = ButtonLabelStyle.copy(fontSize = 14.sp, lineHeight = 20.sp),
     labelSmall = ButtonLabelStyle.copy(fontSize = 12.sp, lineHeight = 16.sp)
 )

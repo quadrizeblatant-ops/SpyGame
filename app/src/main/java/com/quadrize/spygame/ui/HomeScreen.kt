@@ -2,8 +2,6 @@ package com.quadrize.spygame.ui
 
 import androidx.compose.foundation.Image
 import androidx.compose.foundation.layout.Arrangement
-import androidx.compose.runtime.getValue
-import androidx.compose.runtime.setValue
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxSize
@@ -20,8 +18,6 @@ import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
 import androidx.compose.material3.TextButton
 import androidx.compose.runtime.Composable
-import androidx.compose.runtime.mutableStateOf
-import androidx.compose.runtime.remember
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.drawWithCache
@@ -37,7 +33,6 @@ import com.quadrize.spygame.ui.theme.SpyGlow
 
 @Composable
 fun HomeScreen() {
-    var spyChosen by remember { mutableStateOf(chooseSpy(names)) }
     Surface(
         modifier = Modifier.fillMaxSize(),
         color = MaterialTheme.colorScheme.background,
@@ -48,14 +43,10 @@ fun HomeScreen() {
             modifier = Modifier
                 .fillMaxSize()
                 .statusBarsPadding()
+                .padding(top = 48.dp)
         ) {
             HomeHeader()
             MainNavButtons()
-            Text("Игроков: $playersCount")
-            Text("Spy:  $spyChosen")
-            SpyButton {
-                spyChosen = chooseSpy(names)
-            }
         }
     }
 }
@@ -65,7 +56,7 @@ private fun HomeHeader() {
     Column(
         horizontalAlignment = Alignment.CenterHorizontally,
         modifier = Modifier
-            .width(336.dp)
+            .width(420.dp)
             .drawWithCache {
                 val glowCenter = Offset(size.width * 0.5f, size.height * 0.43f)
                 val radius = size.width * 0.43f
@@ -91,7 +82,7 @@ private fun HomeHeader() {
 fun HeaderImage() {
     Image(
         modifier = Modifier
-            .size(240.dp),
+            .size(320.dp),
         contentDescription = "",
         painter = painterResource(R.drawable.spy_logo)
     )
@@ -105,7 +96,7 @@ fun AppHeader() {
         modifier = Modifier
     ) {
         Text(
-            text = "SpyGame v0.1",
+            text = "SpyGame",
             style = MaterialTheme.typography.titleLarge
         )
         Text(
@@ -114,7 +105,7 @@ fun AppHeader() {
             color = MaterialTheme.colorScheme.onSurfaceVariant
         )
         Spacer(
-            modifier = Modifier.height(24.dp)
+            modifier = Modifier.height(48.dp)
         )
     }
 }
@@ -127,7 +118,8 @@ fun MainNavButtons() {
         Button(
             shape = RoundedCornerShape(8.dp),
             modifier = Modifier
-                .width(240.dp),
+                .width(360.dp)
+                .height(64.dp),
             onClick = {
 
             },
@@ -141,7 +133,8 @@ fun MainNavButtons() {
         TextButton(
             shape = RoundedCornerShape(8.dp),
             modifier = Modifier
-                .width(240.dp),
+                .width(360.dp)
+                .height(64.dp),
             colors = ButtonDefaults.textButtonColors(
                 contentColor = MaterialTheme.colorScheme.onBackground
             ),
@@ -157,32 +150,5 @@ fun MainNavButtons() {
 private fun HomeScreenPreview() {
     SpyGameTheme {
         HomeScreen()
-    }
-}
-
-
-val names = listOf(
-    "Аня",
-    "Катя",
-    "Маша"
-)
-
-val playersCount = countPlayers(names)
-
-
-fun countPlayers(players: List<String>): Int {
-    return players.count()
-}
-
-fun chooseSpy(players: List<String>): String {
-    return players.random()
-}
-
-@Composable
-fun SpyButton(onClick: () -> Unit) {
-    Button(
-        onClick = onClick
-    ) {
-        Text("Выбрать шпиона")
     }
 }
