@@ -5,7 +5,6 @@ import androidx.activity.ComponentActivity
 import androidx.activity.SystemBarStyle
 import androidx.activity.compose.setContent
 import androidx.activity.enableEdgeToEdge
-import com.quadrize.spygame.ui.HomeScreen
 import com.quadrize.spygame.ui.theme.SpyGameTheme
 
 class MainActivity : ComponentActivity() {
@@ -17,7 +16,7 @@ class MainActivity : ComponentActivity() {
         )
         setContent {
             SpyGameTheme {
-                HomeScreen()
+              AppNavigation()
             }
         }
     }

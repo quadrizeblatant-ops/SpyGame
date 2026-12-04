@@ -25,14 +25,14 @@ import androidx.compose.ui.geometry.Offset
 import androidx.compose.ui.graphics.Brush
 import androidx.compose.ui.graphics.drawscope.scale
 import androidx.compose.ui.res.painterResource
-import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
 import com.quadrize.spygame.R
-import com.quadrize.spygame.ui.theme.SpyGameTheme
 import com.quadrize.spygame.ui.theme.SpyGlow
 
 @Composable
-fun HomeScreen() {
+fun HomeScreen(
+    onOpenRules: () -> Unit
+) {
     Surface(
         modifier = Modifier.fillMaxSize(),
         color = MaterialTheme.colorScheme.background,
@@ -46,7 +46,7 @@ fun HomeScreen() {
                 .padding(top = 48.dp)
         ) {
             HomeHeader()
-            MainNavButtons()
+            MainNavButtons(onOpenRules = onOpenRules)
         }
     }
 }
@@ -71,8 +71,7 @@ private fun HomeHeader() {
                         drawCircle(brush = glow, radius = radius, center = glowCenter)
                     }
                 }
-            }
-    ) {
+            }) {
         HeaderImage()
         AppHeader()
     }
@@ -81,8 +80,7 @@ private fun HomeHeader() {
 @Composable
 fun HeaderImage() {
     Image(
-        modifier = Modifier
-            .size(320.dp),
+        modifier = Modifier.size(320.dp),
         contentDescription = "",
         painter = painterResource(R.drawable.spy_logo)
     )
@@ -96,8 +94,7 @@ fun AppHeader() {
         modifier = Modifier
     ) {
         Text(
-            text = "SpyGame",
-            style = MaterialTheme.typography.titleLarge
+            text = "SpyGame", style = MaterialTheme.typography.titleLarge
         )
         Text(
             text = "There's a spy among you...",
@@ -111,7 +108,9 @@ fun AppHeader() {
 }
 
 @Composable
-fun MainNavButtons() {
+fun MainNavButtons(
+    onOpenRules: () -> Unit
+) {
     Column(
         verticalArrangement = Arrangement.spacedBy(8.dp)
     ) {
@@ -138,17 +137,9 @@ fun MainNavButtons() {
             colors = ButtonDefaults.textButtonColors(
                 contentColor = MaterialTheme.colorScheme.onBackground
             ),
-            onClick = { },
+            onClick = onOpenRules,
         ) {
             Text("Game rules")
         }
-    }
-}
-
-@Preview
-@Composable
-private fun HomeScreenPreview() {
-    SpyGameTheme {
-        HomeScreen()
     }
 }
