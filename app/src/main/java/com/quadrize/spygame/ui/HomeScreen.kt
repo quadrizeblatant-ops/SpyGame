@@ -120,13 +120,11 @@ fun MainNavButtons(
                 .width(360.dp)
                 .height(64.dp),
             onClick = {
-
             },
         ) {
             Text(
                 modifier = Modifier.padding(horizontal = 8.dp),
                 text = "New game",
-
                 )
         }
         TextButton(
