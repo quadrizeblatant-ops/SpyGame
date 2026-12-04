@@ -31,7 +31,8 @@ import com.quadrize.spygame.ui.theme.SpyGlow
 
 @Composable
 fun HomeScreen(
-    onOpenRules: () -> Unit
+    onOpenRules: () -> Unit,
+    onOpenSetup: () -> Unit
 ) {
     Surface(
         modifier = Modifier.fillMaxSize(),
@@ -46,7 +47,7 @@ fun HomeScreen(
                 .padding(top = 48.dp)
         ) {
             HomeHeader()
-            MainNavButtons(onOpenRules = onOpenRules)
+            MainNavButtons(onOpenRules = onOpenRules, onOpenSetup = onOpenSetup)
         }
     }
 }
@@ -109,7 +110,8 @@ fun AppHeader() {
 
 @Composable
 fun MainNavButtons(
-    onOpenRules: () -> Unit
+    onOpenRules: () -> Unit,
+    onOpenSetup: () -> Unit
 ) {
     Column(
         verticalArrangement = Arrangement.spacedBy(8.dp)
@@ -119,8 +121,7 @@ fun MainNavButtons(
             modifier = Modifier
                 .width(360.dp)
                 .height(64.dp),
-            onClick = {
-            },
+            onClick = onOpenSetup,
         ) {
             Text(
                 modifier = Modifier.padding(horizontal = 8.dp),
