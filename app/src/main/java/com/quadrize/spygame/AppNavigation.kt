@@ -1,31 +1,52 @@
 package com.quadrize.spygame
 
 import androidx.compose.runtime.Composable
-import androidx.navigation.compose.NavHost
-import androidx.navigation.compose.composable
-import androidx.navigation.compose.rememberNavController
+import androidx.navigation3.runtime.NavKey
+import androidx.navigation3.runtime.entryProvider
+import androidx.navigation3.runtime.rememberNavBackStack
+import androidx.navigation3.ui.NavDisplay
 import com.quadrize.spygame.ui.GameSetupScreen
 import com.quadrize.spygame.ui.HomeScreen
 import com.quadrize.spygame.ui.RulesScreen
+import kotlinx.serialization.Serializable
+
+@Serializable
+internal data object HomeRoute : NavKey
+
+@Serializable
+internal data object RulesRoute : NavKey
+
+@Serializable
+internal data object SetupRoute : NavKey
 
 @Composable
 fun AppNavigation() {
-    val navController = rememberNavController()
+    val backStack = rememberNavBackStack(HomeRoute)
 
-    NavHost(navController = navController, startDestination = "home") {
-        composable("home") {
-            HomeScreen(
-                onOpenRules = { navController.navigate("rules") },
-                onOpenSetup = {navController.navigate("setup")}
-            )
-        }
-
-        composable("rules") {
-            RulesScreen(onBack = { navController.popBackStack() })
-        }
-
-        composable("setup") {
-            GameSetupScreen(onBack = { navController.popBackStack() })
+    fun goBack() {
+        if (backStack.size > 1) {
+            backStack.removeLastOrNull()
         }
     }
+
+    NavDisplay(
+        backStack = backStack,
+        onBack = ::goBack,
+        entryProvider = entryProvider {
+            entry<HomeRoute> {
+                HomeScreen(
+                    onOpenRules = { backStack.add(RulesRoute) },
+                    onOpenSetup = { backStack.add(SetupRoute) }
+                )
+            }
+
+            entry<RulesRoute> {
+                RulesScreen(onBack = ::goBack)
+            }
+
+            entry<SetupRoute> {
+                GameSetupScreen(onBack = ::goBack)
+            }
+        }
+    )
 }
