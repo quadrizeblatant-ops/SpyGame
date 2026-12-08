@@ -2,26 +2,31 @@ package com.quadrize.spygame.ui
 
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
+import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.statusBarsPadding
+import androidx.compose.foundation.layout.width
+import androidx.compose.material3.Button
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
 import androidx.compose.material3.TextButton
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
-import androidx.compose.runtime.internal.enableLiveLiterals
-import androidx.compose.runtime.mutableStateOf
-import androidx.compose.runtime.saveable.rememberSaveable
-import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.unit.dp
+import androidx.lifecycle.compose.collectAsStateWithLifecycle
+import androidx.lifecycle.viewmodel.compose.viewModel
+
 
 @Composable
-fun GameSetupScreen(onBack: () -> Unit) {
+fun GameSetupScreen(onBack: () -> Unit, onStartGame: (Int) -> Unit) {
+    val gameSetupViewModel: GameSetupViewModel = viewModel()
+    val playerCount by gameSetupViewModel.playerCount.collectAsStateWithLifecycle()
     Surface(
         modifier = Modifier.fillMaxSize(),
         color = MaterialTheme.colorScheme.background,
@@ -34,7 +39,13 @@ fun GameSetupScreen(onBack: () -> Unit) {
                 .statusBarsPadding()
         ) {
             ScreenHeader()
-            PlayerCounter()
+            Spacer(modifier = Modifier.height(48.dp))
+            PlayerCounter(
+                playerCount = playerCount,
+                onPlayerCountChange = { newCount -> gameSetupViewModel.setPlayerCount(newCount) }
+            )
+            Spacer(modifier = Modifier.height(48.dp))
+            StartButton{ onStartGame(playerCount) }
             SetupBackButton {
                 onBack()
             }
@@ -43,14 +54,23 @@ fun GameSetupScreen(onBack: () -> Unit) {
 }
 
 @Composable
-fun PlayerCounter() {
-    var playerCount by rememberSaveable { mutableStateOf(5) }
+fun StartButton(onClick: () -> Unit) {
+    Button(
+        onClick = onClick,
+        modifier = Modifier.width(240.dp)
+    ) {
+        Text("Start Game")
+    }
+}
+
+@Composable
+fun PlayerCounter(playerCount: Int, onPlayerCountChange: (Int) -> Unit) {
     Text(
         text = "Choose player count"
     )
     Row(verticalAlignment = Alignment.CenterVertically) {
         TextButton(
-            onClick = { playerCount -= 1 },
+            onClick = { onPlayerCountChange(playerCount - 1) },
             enabled = playerCount > 3
         ) {
             Text("−")
@@ -62,7 +82,7 @@ fun PlayerCounter() {
         )
 
         TextButton(
-            onClick = { playerCount += 1 },
+            onClick = { onPlayerCountChange(playerCount + 1) },
             enabled = playerCount < 9
         ) {
             Text("+")
